@@ -1,0 +1,57 @@
+from django.contrib import admin
+from django.urls import path, include,re_path
+from customAdmin import views
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    path('', views.adminlogin),
+    path('logout',views.logout_view),
+    path('dashboard', views.dashboard),
+    path('game', views.location),
+    path('game/edit/<int:id>', views.location_edit),
+    path('game/delete/<int:id>', views.location_delete),
+    path('approval', views.approvals),
+    path('subscription', views.subscription),
+    path('approval/<int:id>', views.approval_approve),
+    path('courts', views.courts),
+    path('court', views.add_courts),
+    path('court/<int:id>', views.edit_courts),
+    path('court/delete/<int:id>', views.court_delete),
+    path('users',views.users),
+    path('user',views.add_users),
+    path('user/<int:id>',views.edit_users),
+    path('user/delete/<int:id>', views.user_delete),
+    path('slots',views.slots),
+    path('slot',views.add_slots),
+    path('slot/<int:id>',views.edit_slots),
+    path('slot/delete/<int:id>',views.slot_delete),
+    path('pricing',views.pricing),
+    path('price',views.add_pricing),
+    path('price/<int:id>',views.edit_price),
+    path('price/delete/<int:id>',views.price_delete),
+    path('events',views.events),
+    path('event/<int:id>',views.edit_event),
+    path('event',views.add_events),
+    path('event/delete/<int:id>',views.event_delete),
+    path('contents',views.contents),
+    path('content/<int:id>',views.edit_content),
+    path('content',views.add_content),
+    path('content/delete/<int:id>',views.content_delete),
+    path('booking',views.booking),
+    path('booking/view',views.detail_booking),
+    path('booking/<int:id>',views.edit_booking),
+    path('banners',views.banners),
+    path('banner/delete/<str:name>',views.banner_delete),
+    path('changePassword',views.password),
+    path('packages',views.packages),
+    path('package/add',views.add_package),
+    path('package/<int:id>',views.edit_package),
+    path('package/delete/<int:id>',views.pack_delete),
+    path('all_booking',views.allBooking),
+    path('all_booking/<int:id>',views.edit_allBooking),
+    path('all_booking/delete/<int:id>',views.booking_delete),
+    #path('export',views.exportExcel)
+    # path('booking/add',views.bookCalender),
+    
+]

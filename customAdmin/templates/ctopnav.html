@@ -1,0 +1,81 @@
+<nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+      <span style="color:#3a3f51;font-weight: bold;" class="material-symbols-outlined ml-2 mr-2">
+        layers
+        </span>
+      <a style="font-weight: bold;font-size: larger; color:#3a3f51;" 
+              class="navbar-brand brand-logo" 
+              href="/oasisAdmin/dashboard">Oasis Admin</a>
+    </div>
+    <div class="navbar-menu-wrapper d-flex align-items-stretch">
+      <div class="search-field ml-4 d-none d-md-block">
+        
+      </div>
+      <ul class="navbar-nav navbar-nav-right">
+        <li class="nav-item d-none d-lg-block full-screen-link">
+          <a class="nav-link">
+            <i class="mdi mdi-fullscreen" id="fullscreen-button"></i>
+          </a>
+        </li>
+       
+        <li class="nav-item">
+          <a class="nav-link count-indicator" href="/oasisAdmin/changePassword">
+            <span class="count"></span>
+            <span class="material-symbols-outlined">
+              password
+              </span>
+            
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-profile" id="profileDropdown" href="#">
+            <span class="material-symbols-outlined mr-2">
+              account_circle
+              </span>
+            <span class="d-none d-lg-inline">{{user}}</span>
+          </a>
+        </li>
+        <li class="nav-item nav-logout d-lg-block">
+          <a title="logout" class="nav-link" href="/oasisAdmin/logout">
+            <span class="material-symbols-outlined">
+              logout
+            </span>
+          </a>
+        </li>
+        <li>
+          <button onclick="toggleSidebar()" class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+            <span class="material-symbols-outlined">
+              menu
+            </span>
+        </button>
+        </li>
+      </ul>
+      
+    </div>
+    {% for message in messages %}
+    {% if message.level == 40 %}
+    <div style="top: 60px;border-radius: 0;position: absolute;right: 0;" class="alert alert-danger alert-dismissible fade show">
+      <div style="padding-right: 20px;">{{ message }}</div>
+    </div>
+    {% else %}
+    <div style="top: 60px;border-radius: 0;position: absolute;right: 0;" class="alert alert-success alert-dismissible fade show">
+      <div style="padding-right: 20px;">{{ message }}</div>
+    </div>
+    {% endif %}
+    {% endfor %}
+    <script>
+      const element = document.querySelector('.alert-dismissible');
+      setTimeout(() => {
+        element.style.display = "none";
+      }, 5000);
+      function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar.getAttribute('class').indexOf('d-none') > -1) {
+          sidebar.setAttribute('class','sidebar sidebar-offcanvas')
+        } else {
+          sidebar.setAttribute('class','sidebar sidebar-offcanvas d-none')
+        }
+      }
+    </script>
+  </nav>
+  

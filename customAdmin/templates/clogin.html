@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Oasis Badminton Academy - Admin</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="Oasis Badminton Academy" name="keywords" />
+    <meta content="Oasis Badminton Academy" name="description" />
+    <link href="{% static 'img/favicon.ico' %}" rel="icon" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Quicksand:wght@600;700&display=swap"rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet"/>
+
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet" />
+
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+
+    <link href="{% static 'css/admin.css' %}" rel="stylesheet" />
+  </head>
+
+  <body>
+    
+    <div class="container-scroller">
+      <div class="container-fluid page-body-wrapper">
+        <div class="row">
+          <div class="content-wrapper full-page-wrapper d-flex align-items-center auth-pages">
+            <div class="card col-lg-4 mx-auto">
+              <div class="card-body px-5 py-5">
+                <h3 class="card-title text-left mb-3">Admin Login</h3>
+                <form method="POST">
+                  {% csrf_token %}
+                  <div class="form-group">
+                    <label>Username or email *</label>
+                    <input type="text" name="username" class="form-control p_input">
+                  </div>
+                  <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" name="password" class="form-control p_input">
+                  </div>
+                 
+                  <div class="text-center">
+                    <button type="submit" class="btn btn-dark btn-block enter-btn">Login</button>
+                  </div>
+                  
+                </form>
+              </div>
+            </div>
+          </div>
+          <!-- content-wrapper ends -->
+        </div>
+        <!-- row ends -->
+      </div>
+      <!-- page-body-wrapper ends -->
+    </div>
+  
+
+     </body>
+     <script>
+      function checkSession(){
+        if(sessionStorage.jwt && sessionStorage.username){
+          window.location.href='/booking';
+        }
+      }
+      
+    //   checkSession()
+      function login(){
+        data = {
+          "email": $('#email').val(),
+          "password": $('#password').val(),
+          "device_id":""
+        }
+        $.post("/api/user_login",JSON.stringify(data),function(res){
+          sessionStorage.setItem('jwt',res.jwt);
+          sessionStorage.setItem('username',res.username);
+          window.location.href='/booking';
+        }, 'json').fail(function(xhr, status, error) {
+            $('#message').html(xhr.responseJSON.message)
+        });
+      }
+      
+     </script>
+</html>

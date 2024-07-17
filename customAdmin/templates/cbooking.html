@@ -1,0 +1,336 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Oasis Badminton Academy - Admin</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="Oasis Badminton Academy" name="keywords" />
+    <meta content="Oasis Badminton Academy" name="description" />
+    <link href="{% static 'img/favicon.ico' %}" rel="icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+
+    <link href="{% static 'css/admin.css' %}" rel="stylesheet" />
+    <style>
+      th:first-child, td:first-child
+      {
+        position:sticky;
+        left:0px;
+        background-color:#3a3f51;
+        color: #ffffff;
+      }
+      .info td:first-child
+      {
+        position:relative;
+        background-color:#ffffff;;
+        color: #3a3f51;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container-scroller">
+      {% include 'ctopnav.html' %}
+      <div class="container-fluid page-body-wrapper">
+        <div class="row">
+            {% include 'cleftmenu.html' %}
+            <div class="content-wrapper">
+            <div class="row">
+              <div class="col-md-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-8"><h4 class="card-title">Booking - <span id="court_display"></span></h4></div>
+                      <div class="col-4 card-title">
+                        <form type="post" class="d-flex align-items-center justify-content-around" action="booking">
+                          <div class="col-md-8">
+                            
+                            <div class="row">
+                            <input type="text" class="form-control" id="autocompleteDatalist" data-datalist="list" placeholder="Choose sports and courts"/>
+                            <input type="hidden" id="court" name="court" value="{{current_court}}"/>
+                            <datalist id="list">
+                              {% for court in courts %}
+                              {% if current_court == court.court_id %}
+                              <input type="hidden" id="court_text" value="{{court}}"/>
+                              {% endif %}
+                              <option value="{{court.court_id}}">{{court}}</option>
+                              {% endfor %}
+                            </datalist>
+                          </div>
+                        </div>
+                          <button class="btn btn-primary" type="submit">Filter</button>
+                        </form>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                    <table class="table table-bordered">
+
+                      <tbody>
+                        <tr>
+                        <td style="white-space: nowrap;">Date / Slot</td>
+                        {% for slot in slots %}
+                        <td style="white-space: nowrap;">{{slot}}</td>
+                        {% endfor %}
+                        </tr>
+                        {% for bk in booking %}
+                        <tr>
+                          <td style="white-space: nowrap;">{{bk.booking_from}}</td>
+                            {% for bkslots in bk.slots %}
+                              {% if bkslots.admin_block == True %}
+                              <td style="white-space: nowrap;">
+                                <button class="btn btn-{{bkslots.status}}" onclick="bookUpdate('{{bkslots.booking_id}}')" data-toggle="tooltip" data-placement="bottom" title="{{bkslots.name}}">
+                                  Booked
+                                </button>
+                              </td>
+                              {% elif bkslots.booking_status == True and bkslots.admin_block == False %}
+                                <td style="white-space: nowrap;">
+                                  <button class="btn btn-{{bkslots.status}}" onclick="showData('{{bkslots.booking_id}}')" data-toggle="tooltip" data-placement="bottom" title="{{bkslots.name}}">
+                                    Booked
+                                  </button>
+                                </td>
+                              {% else %}
+                                <td style="white-space: nowrap;">
+                                  
+                                  <button class="btn btn-success" onclick="bookNew('{{bkslots.slot_id}},{{bk.booking_from}}')">Available</button>
+                                </td>
+                              {% endif %}
+                          {% endfor %}
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                    <br/>
+                    <nav aria-label="Page navigation example">
+                      <ul class="pagination">
+                          {% if booking.has_previous %}
+                          <li class="page-item"><a class="page-link" href="?court={{current_court}}&page=1">&laquo; first</a></li>
+                          <li class="page-item"><a class="page-link" href="?court={{current_court}}&page={{ booking.previous_page_number }}">previous</a></li>
+                          {% endif %}
+                        <li class="page-item"><a class="page-link" href="#">{{ booking.number }} of {{ booking.paginator.num_pages }}</a></li>
+                        {% if booking.has_next %}
+                        <li class="page-item"><a class="page-link" href="?court={{current_court}}&page={{ booking.next_page_number }}">next</a></li>
+                        <li class="page-item"><a class="page-link" href="?court={{current_court}}&page={{ booking.paginator.num_pages }}">last &raquo;</a></li>
+                        {% endif %}
+                      </ul>
+                    </nav>
+                  </div>
+                  <table class="table table-bordered info">
+                    <tr>
+                      <td><span class="btn btn-success"></span></td>
+                      <td>Available</td>
+                      <td><span class="btn btn-danger"></span></td>
+                      <td>Admin Booked</td>
+                      <td><span class="btn btn-warning"></span></td>
+                      <td>Admin Blocked</td>
+                      <td><span class="btn btn-secondary"></span></td>
+                      <td>User Booked</td>
+                    </tr>
+                  </table>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+    {% if id %} 
+    <div class="modal" id="myModal" tabindex="-1" role="dialog" style="display: block;">
+    {% else %} 
+    <div class="modal" id="myModal" tabindex="-1" role="dialog"> 
+      {% endif %}
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Select User</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form method="post" class="row">
+              
+              <div class="col-md-12">
+                <input type="text" class="form-control" id="autocompleteUserlist" data-datalist="listUser" placeholder="Type Username"/>
+                <datalist id="listUser">
+                  {% for user in users %}
+                  <option value="{{user.id}}">{{user}} - {{user.id}}</option>
+                  {% endfor %}
+                </datalist>
+              </div>
+              <div class="col-md-12">
+                <input type="hidden" class="form-control" name="user" id="selected_user" value="{{edit_user}}"/>
+              </div>
+              <div class="col-md-6">
+                <input type="hidden" class="form-control" name="court" value="{{current_court}}"/>
+              </div>
+              <div class="col-md-6">
+                <input type="hidden" class="form-control" name="slot" value="{{slot}}"/>
+              </div>
+              <div class="col-md-6">
+                <input type="hidden" class="form-control" name="booking_from" value="{{booking_from}}"/>
+              </div>
+              <div class="col-md-6">
+                <input type="hidden" class="form-control" name="booking_to" value="{{booking_to}}"/>
+              </div>
+             
+              <div class="col-md-6">
+                <div class="form-group row">
+                  <label class="col-sm-6 col-form-label">Payment Status</label>
+                  <div class="col-sm-6 d-flex align-items-center">
+                    <input name="booking_status" onchange="change(this)" value="{{booking_status|capfirst}}" type="checkbox" {% if booking_status %} Checked {% endif %}/>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group row">
+                  <label class="col-sm-6 col-form-label">Admin Block</label>
+                  <div class="col-sm-6 d-flex align-items-center">
+                    <input name="admin_block" onchange="change(this)" value="{{admin_block|capfirst}}" type="checkbox" {% if admin_block %} Checked {% endif %}/>
+                  </div>
+                </div>
+              </div>
+              
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Book</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          </div>
+        </form>
+        </div>
+      </div>
+      <input type="hidden" name="" id="id" value="{{id}}">
+    </div>
+    <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel"></h5>
+          </div>
+          <div class="modal-body">
+            
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+     </body>
+     <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      $(function () {
+        $('#court_display').html($('#court_text').val())
+      $('[data-toggle="tooltip"]').tooltip()
+      if($('#id').val() !=""){
+        $("#myModal").modal({backdrop: "static"});
+      }
+      
+      
+    })
+    function change(_this){
+      
+    if((_this.value.toLowerCase() == "false" && _this.checked == true) || (_this.value == "" && _this.checked == true)){
+      _this.value ="True"
+    }else{
+      _this.value ="False"
+    }
+  }
+    function bookNew(_this){
+      slot = _this.split(',')[0];
+      bdate = _this.split(',')[1];
+      $('[name=slot]').val(slot);
+      $('[name=booking_from]').val(bdate);
+      $('[name=booking_to]').val(bdate);
+      $('[name=user]').val('');
+      $('[name=booking_status]').val(false);
+      $('[name=booking_status]')[0].checked=false;
+      $('[name=admin_block]')[0].checked=false;
+      $('[name=admin_block]').val(false);
+      $('#myModal').modal('show');
+    }
+    function bookUpdate(_this){
+      console.log(location.href)
+      var number = location.href.substring(location.href.lastIndexOf('/') + 1);
+      if (isNaN(number)){
+        location.href='booking/'+_this
+      }else{
+        location.href=''+_this
+      }
+      
+    }
+    function showData(_this){
+        fetch('/oasisAdmin/booking/view', {
+        method: 'POST', // specify the request method
+        headers: {
+          'Content-Type': 'application/json' // specify the content type as JSON
+        },
+        body: JSON.stringify({'id':_this}) // convert the data to JSON string
+      })
+      .then(response => {
+        // Check if the response is successful (status code 200)
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        // Parse the JSON response
+        return response.json();
+      })
+      .then(data => {
+        // Handle the data returned by the API
+        console.log('Data from API:', data);
+        $('#exampleModalLabel').html('Booking ID : '+data.booking_id);
+        var addData = ""
+        if(data.amount != null){
+
+          addData =  '<div class="col-md-6">Mobile</div>'+
+            '<div class="col-md-6">'+data.mobile+'</div>'+
+            '<div class="col-md-6">Amount</div>'+
+            '<div class="col-md-6">'+data.amount+' OMR</div>'
+        }
+
+        $('#infoModal .modal-body').html(
+          '<div class="row">'+
+            '<div class="col-md-6">Username</div>'+
+            '<div class="col-md-6">'+data.user+'</div>'+
+            '<div class="col-md-6">Court</div>'+
+            '<div class="col-md-6">'+data.court+'</div>'+
+            '<div class="col-md-6">Slot</div>'+
+            '<div class="col-md-6">'+data.slot+'</div>'+
+            addData+'</div>'
+        )
+        
+        $('#infoModal').modal('show');
+      })
+      .catch(error => {
+        // Handle any errors that occur during the API call
+        console.error('There was a problem with the fetch operation:', error);
+      });
+      }
+    
+    </script>
+    <script type="module">
+
+  import Autocomplete from "https://cdn.jsdelivr.net/gh/lekoala/bootstrap5-autocomplete@master/autocomplete.js";
+  const opts = {
+    onSelectItem: (item)=>{
+      document.getElementById('court').value = item.value;
+    },
+  };
+  const users = {
+    onSelectItem: (item)=>{
+      document.getElementById('selected_user').value = item.value;
+    },
+  };
+  
+  new Autocomplete(document.getElementById("autocompleteDatalist"), opts);
+  new Autocomplete(document.getElementById("autocompleteUserlist"), users);
+  </script>
+</html>
+

@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Oasis Badminton Academy</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="Oasis Badminton Academy" name="keywords" />
+    <meta content="Oasis Badminton Academy" name="description" />
+    <link href="{% static 'img/favicon.ico' %}" rel="icon" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Quicksand:wght@600;700&display=swap"rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet"/>
+
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet" />
+
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+
+    <link href="{% static 'css/style.css' %}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+      <div class="spinner-border text-primary" style="width: 3rem; height: 3rem" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>
+    </div>
+
+    {% include 'header.html' %}
+
+   <!-- Page Header Start -->
+   <div
+   class="container-fluid header-bg header-bread py-5 mb-5 wow fadeIn"
+   data-wow-delay="0.1s"
+ >
+   <div class="container py-5">
+     <h1 class="display-4 text-white mb-3 animated slideInDown">Training</h1>
+     <nav aria-label="breadcrumb animated slideInDown">
+       <ol class="breadcrumb mb-0">
+         <li class="breadcrumb-item">
+           <a class="text-white" href="#">Home</a>
+         </li>
+         <li class="breadcrumb-item">
+           <a class="text-white" href="#">Pages</a>
+         </li>
+         <li class="breadcrumb-item text-primary active" aria-current="page">
+          Training
+         </li>
+       </ol>
+     </nav>
+   </div>
+ </div>
+ <!-- Page Header End -->
+
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" >
+            <p><span class="text-primary me-2">#</span>Comprehensive Training Options</p>
+            <h5 class="mb-4">
+              Olympic Aspirations
+            </h5>
+            <p class="mb-4" style="text-align: justify;">
+              For those with dreams of Olympic glory, Oasis Badminton Academy is your launchpad.
+Our collaboration with international trainers opens doors to the highest levels of the
+sport. We acknowledge the individuality of each player, recognizing strengths and areas
+primed for improvement.
+            </p>
+            <h5 class="mb-4">Group Dynamics</h5>
+            <p class="mb-4" style="text-align: justify;">
+              Join our Group Dynamics program for collective learning and camaraderie. Experience
+              improvement alongside fellow enthusiasts in engaging group lessons. Enhance your
+              badminton skills, build lasting connections, and thrive as part of a supportive team
+              environment.
+            </p>
+            <h5 class="mb-4">Institutional Engagement</h5>
+            <p class="mb-4" style="text-align: justify;">
+              We partner with schools, enterprises, and community groups to instill the values of
+fitness, teamwork, and a deep passion for badminton within larger communities. Our
+institutional programs and training are meticulously crafted to cater to the distinct
+needs of these organizations
+            </p>
+            <h5 class="mb-4">Box Cricket at Oasis Badminton Academy!</h5>
+            <p class="mb-4" style="text-align: justify;">
+              We are overjoyed to introduce our Oasis Box Cricket Club, where members can dive into an energetic and fast-paced cricketing adventure. Our Box Cricket Club is designed to cater to the passion for cricket among our members. We bring together individuals who share a love for the game and a desire to enjoy it in a unique setting. Whether you are a seasoned cricketer or a novice, our club welcomes players of all skill levels.
+            </p>
+            
+          </div>
+          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+            <div class="img-border">
+              <img class="img-fluid" src="{% static 'img/2.jpg' %}" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- About End -->
+{% include 'familyTime.html' %}
+<div class="container-xxl py-5">
+  <div class="container">
+    <div class="row g-5">
+<div class="col-lg-12 wow fadeInUp" data-wow-delay="0.1s" >
+  <h5 class="mb-4">
+    Notes
+  </h5>
+  <p class="mb-4">
+    Transportation, if required, is available at nominal fees.<br/><br/>
+All family members need to be registered upfront during the registration process.<br/><br/>
+Family membership is limited to spouses and their children only.<br/><br/>
+Women-only coaching sessions are provided by experienced and trained coaches.<br/><br/>
+All memberships are limited to 4 to 6 players in a group.<br/><br/>
+Any additional players will be charged 30 OMR per month
+  </p>
+ 
+  
+</div>
+</div>
+</div>
+</div>
+    {% include 'footer.html' %}
+
+     </body>
+</html>

@@ -1,0 +1,289 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Oasis Badminton Academy - Login</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="Oasis Badminton Academy" name="keywords" />
+    <meta content="Oasis Badminton Academy" name="description" />
+    <link href="{% static 'img/favicon.ico' %}" rel="icon" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Quicksand:wght@600;700&display=swap"rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet"/>
+
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet" />
+
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+
+    <link href="{% static 'css/style.css' %}" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/cropperjs/dist/cropper.min.css" rel="stylesheet">
+  </head>
+
+  <body>
+    {% csrf_token %}
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+      <div class="spinner-border text-primary" style="width: 3rem; height: 3rem" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>
+    </div>
+
+    {% include 'header.html' %}
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Upload Photo</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="profile">
+              <div class="photo">
+                  <input type="file" accept="image/*">
+                  <div class="photo__helper">
+                      <div class="photo__frame photo__frame--circle">
+                          <canvas class="photo__canvas"></canvas>
+                          <div class="message is-empty">
+                              <p class="message--desktop">Click to upload</p>
+                          </div>
+                          <div class="message is-loading">
+                              <i class="fa fa-2x fa-spin fa-spinner"></i>
+                          </div>
+                          <div class="message is-dragover">
+                              <i class="fa fa-2x fa-cloud-upload"></i>
+                              <p>Drop your photo</p>
+                          </div>
+                          <div class="message is-wrong-file-type">
+                              <p>Only images allowed.</p>
+                              <p class="message--desktop"></p>
+                          </div>
+                          <div class="message is-wrong-image-size">
+                              <p>Your photo must be larger than 350px.</p>
+                          </div>
+                      </div>
+                  </div>
+      
+                  <div class="photo__options hide">
+                      <div class="photo__zoom">
+                          <input type="range" class="zoom-handler">
+                      </div><a href="javascript:;" class="remove"><i class="fa fa-trash"></i></a>
+                  </div>
+              </div>
+          </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="previewBtn" data-bs-dismiss="modal" class="btn btn-primary">Save changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid header-bg header-bread py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
+      <div class="container" style="height: 100px;">
+        <i class="bi bi-pencil" data-bs-toggle="modal" data-bs-target="#exampleModal" style="background-color: green; color: #fff; padding: 5px 9px;z-index: 1;border-radius: 50%;width: 35px;height: 35px; margin-top: 90px;position: absolute;"></i>
+        <img id="preview" src="" alt="data show" style="width: 120px; height: 120px; border-radius: 50%; border:2px solid #fff; margin-top: 90px;position: absolute;"/>
+        <p>
+          <h3 id="name" style="margin-top: 150px; margin-left: 130px;position: absolute;">{{username}}</h3>
+          <div class="d-flex justify-content-end">
+            <button class="btn btn-secondary" onclick="editMode()" id="editBtn">Edit Profile</button>
+            <button class="btn btn-secondary" onclick="saveMode()" id="saveBtn" style="display: none;">Save Profile</button>
+          </div>
+          <div class="d-flex justify-content-start" style="margin-top: 80px;margin-left: 130px;display: none !important;">
+            <button type="button" class="btn btn-primary">Save</button>
+            <button type="button" class="btn btn-secondary mx-2">Cancel</button>
+            </div>
+        </p>
+        
+      </div>
+    </div>
+    <div class="container mt-5" style="margin-top: 7rem !important;">
+      <b class="d-flex justify-content-start mt-4 mb-4">Contact Information</b>
+      <div class="row d-flex justify-content-center">
+          <div class="card">
+            <div class="card-body" id="view">
+              <div class="row mb-3">
+                <div class="col-md-3">
+                  <b>Mobile</b>
+                  <p id="mobile">00-000-0000</p>
+                </div>
+                <div class="col-md-3">
+                  <b>Street</b>
+                  <p id="street">{{street}}</p>
+                </div>
+                <div class="col-md-3">
+                  <b>State</b>
+                  <p id="state">{{state}}</p>
+                </div>
+                <div class="col-md-3">
+                  <b>City</b>
+                  <p id="city">-</p>
+                </div>
+                <div class="col-md-3">
+                  <b>Zip Code</b>
+                  <p id="zipcode">-</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body" id="edit" style="display: none;">
+              <div class="row mb-3">
+                <div class="col-md-3">
+                  <input class="form-control" type="text" id="ename" placeholder="Username"/>
+                </div>
+                <div class="col-md-3">
+                  <input class="form-control" type="text" id="emobile" placeholder="Mobile"/>
+                </div>
+                <div class="col-md-3">
+                  <input class="form-control" type="text" id="estreet" placeholder="Street"/>
+                </div>
+                <div class="col-md-3">
+                  <select class="form-control" id="estate"><option>Select State</option></select>
+                </div>
+                <div class="col-md-3 mt-2">
+                  <select class="form-control" id="ecity"><option>Select City</option></select>
+                </div>
+                <div class="col-md-3 mt-2">
+                  <input class="form-control" type="text" id="ezipcode" placeholder="Zip Code"/>
+                </div>
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+    
+
+
+    {% include 'footer.html' %}
+
+     </body>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap-fileinput/js/fileinput.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cropperjs/dist/cropper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pica/dist/pica.min.js"></script>
+  
+     <script>
+      var photo=null;
+      function checkSession(){
+        if(!sessionStorage.jwt){
+          window.location.href='/login';
+        }
+      }
+      function saveMode(){
+        var headers = {
+          "Content-Type": "application/json",
+        'Authorization': 'Bearer '+sessionStorage.jwt
+        }
+      
+        data = {
+          "username": $('#ename').val(),
+          "mobile": $('#emobile').val(),
+          "address":$('#estreet').val(),
+          "city":$('#ecity').val(),
+          "state":$('#estate').val(),
+          "photo":photo,
+          "postalCode":$('#ezipcode').val()
+        }
+        if(sessionStorage.password != undefined){
+          data['password']=sessionStorage.password;
+          data['device_id']='Web';
+          data['country']='';
+        }
+        
+        $.ajax({
+        url: '/api/profile_update',
+        method: 'POST',
+        headers:headers,
+        dataType: 'json', 
+        data:JSON.stringify(data),
+        success:function(res) {
+          if(sessionStorage.password){
+            sessionStorage.clear();
+            window.location.href='/login'
+          }else{
+            window.location.reload();
+          }
+          
+        },
+        error: function(xhr, status, error) {alert(xhr.responseJSON.message)}
+    });
+  }
+  function showAlert(m,f){
+        $('#alert').html(m)
+          $('#alert').show();
+          setTimeout(function() { 
+              $('#alert').fadeOut();
+          }, 3000);
+      }
+      function city_state(){
+        $.post("/api/state_city",function(res){
+          var city;
+          for (var i=0; i<res.city.length;i++){
+            city+='<option value="'+res.city[i]+'">'+res.city[i]+'</option>'
+          }
+          var state;
+          for (var i=0; i<res.state.length;i++){
+            state+='<option value="'+res.state[i]+'">'+res.state[i]+'</option>'
+          }
+          $('#ecity').html(city)
+          $('#estate').html(state)
+        }, 'json').fail(function(xhr, status, error) {
+            $('#message').html(xhr.responseJSON.message)
+        });
+      }
+      function editMode(){
+        $('#view').hide();
+        $('#edit').show();
+        profile('2');
+        city_state();
+        $('#editBtn').hide();
+        $('#saveBtn').show();
+      }
+      function profile(type){
+        
+        var headers = {
+          "Content-Type": "application/json",
+        'Authorization': 'Bearer '+sessionStorage.jwt
+        }
+        
+        $.ajax({
+        url: '/api/profile_data',
+        method: 'POST',
+        headers:headers,
+        dataType: 'json', 
+        success:function(res) {
+          if(type=="1"){
+            showProfileData(res);
+          }else{
+            showEditData(res);
+          }
+        },
+        error: function(xhr, status, error) {alert(xhr.responseJSON.message)}
+    });
+    
+      }
+      function showProfileData(res){
+        const preview = document.getElementById("preview");
+        preview.style.display="block";
+        photo = res.photo;
+        preview.src='data:image/png;base64,'+res.photo;
+        $('#name').html(res.name);
+        $('#mobile').html(res.mobile);
+        $('#street').html(res.street);
+        $('#city').html(res.city);
+        $('#state').html(res.state);
+        $('#zipcode').html(res.postal_code);
+      }
+      function showEditData(res){
+        $('#ename').val(res.name);
+          $('#emobile').val(res.mobile);
+          $('#estreet').val(res.street);
+          $('#ezipcode').val(res.postal_code);
+      }
+      checkSession()
+      profile('1')
+      
+     </script>
+</html>

@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Oasis Badminton Academy - Admin</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="Oasis Badminton Academy" name="keywords" />
+    <meta content="Oasis Badminton Academy" name="description" />
+    <link href="{% static 'img/favicon.ico' %}" rel="icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+
+    <link href="{% static 'css/admin.css' %}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="container-scroller">
+      {% include 'ctopnav.html' %}
+      <div class="container-fluid page-body-wrapper">
+        <div class="row">
+            {% include 'cleftmenu.html' %}
+            <div class="content-wrapper">
+            <div class="row">
+              <div class="col-md-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-10"><h4 class="card-title d-flex align-items-center">Packages</h4></div>
+                      <div class="col-2"><a href="/oasisAdmin/package/add" class="btn btn-dark text-white">Add Package</a></div>
+                    </div>
+                    <div class="table-responsive">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Package ID</th>
+                          <th>Pack Name</th>
+                          <th>Price</th>
+                          <th>Days</th>
+                          <th>Is Weekend</th>
+                          <th>Spl Hours</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for pack in package %}
+                        <tr>
+                          <td>{{pack.pack_id}}</td>
+                          <td>{{pack.pack_name}}</td>
+                          <td>{{pack.pack_price}}</td>
+                          <td>{{pack.days}}</td>
+                          <td>{{pack.is_weekend}}</td>
+                          <td>{{pack.is_special_hrs}}</td>
+                          <td>
+                            <a href="/oasisAdmin/package/{{pack.pack_id}}" class="material-symbols-outlined">edit</a>
+                            <a href="/oasisAdmin/package/delete/{{pack.pack_id}}" class="material-symbols-outlined">delete</a>
+                          </td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  
+
+     </body>
+     <script>
+     
+     </script>
+</html>
+

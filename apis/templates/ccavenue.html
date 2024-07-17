@@ -1,0 +1,12 @@
+{% load static %}
+<html>
+  <body>
+    {% if fin %}
+    {{fin | safe}}
+    {% else %}
+    <p>There is no request for proceed.</p>
+    {% endif %}
+
+  </body>
+
+</html>

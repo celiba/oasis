@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Oasis Badminton Academy - Admin</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="Oasis Badminton Academy" name="keywords" />
+    <meta content="Oasis Badminton Academy" name="description" />
+    <link href="{% static 'img/favicon.ico' %}" rel="icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+
+    <link href="{% static 'css/admin.css' %}" rel="stylesheet" />
+    
+  </head>
+
+  <body>
+    <div class="container-scroller">
+      {% include 'ctopnav.html' %}
+      <div class="container-fluid page-body-wrapper">
+        <div class="row">
+            {% include 'cleftmenu.html' %}
+            <div class="content-wrapper">
+            <div class="row">
+              <div class="col-12 grid-margin">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Courts</h4>
+                    <form class="form-sample" method="post" enctype="multipart/form-data">
+                      <p class="card-description">
+                        {% if id %} Edit {% else %} Create {% endif %}
+                      </p>
+                      <div class="row">
+                        <div class="col-md-6">
+                          <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">Court Name</label>
+                            <div class="col-sm-9">
+                              <input type="text" name="court_name" class="form-control" value="{{courtName}}"/>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">Image</label>
+                            <div class="col-sm-9">
+                              {% if image %}
+                              <p>{{image}}</p>
+                              {%endif%}
+                              <input type="file" name="photo" onchange="changePhoto(this)" value="{{image}}" class="form-control" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                          <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">Game</label>
+                            <div class="col-sm-9">
+                              <select name="location" value="{{location}}" class="form-control">
+                                {% for loc in locOption %}
+                                  <option value="{{loc.location_id}}">{{loc.location}}</option>
+                                {% endfor %}
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">Capacity</label>
+                            <div class="col-sm-9 d-flex align-items-center">
+                              <input name="capacity" class="form-control" value="{{capacity}}" type="number"/>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                          <div class="form-group row">
+                            <label class="col-sm-3 col-form-label"></label>
+                            <div class="col-sm-9 d-flex align-items-center">
+                              <input name="is_premium" value="False" type="hidden"/>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <button type="submit" class="btn btn-dark mr-2">Submit</button>
+                      <a href="/oasisAdmin/courts" class="btn btn-light">Cancel</a>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+</body>
+  <script>
+    function loadOption(){
+      var locElement = document.getElementsByName("location");
+      locElement[0].value="{{location.location_id}}"
+    }
+    loadOption()
+  function change(_this){
+    if(_this.value == "False"){
+      _this.value ="True"
+    }else{
+      _this.value ="False"
+    }
+  }
+  function changePhoto(_this){
+   //_this.value = _this.files[0]
+  }
+  </script>
+</html>
+
